@@ -1,0 +1,397 @@
+
+/* =================================
+   BUDGET MANAGER - DESIGN
+   ================================= */
+
+/* Grundlæggende farver */
+:root {
+    --background: #f4f6fb;
+    --surface: #ffffff;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --text: #172554;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --green: #16a34a;
+    --red: #dc2626;
+}
+
+/* Hele applikationen */
+.stApp {
+    background-color: var(--background);
+    color: var(--text);
+}
+
+/* Hovedindhold */
+.main .block-container {
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+    max-width: 1500px;
+}
+
+/* Overskrifter */
+h1 {
+    color: var(--text);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+h2, h3 {
+    color: var(--text);
+    font-weight: 700;
+}
+
+/* Almindelig tekst */
+p, label {
+    color: #475569;
+}
+
+/* =================================
+   SIDEBAR
+   ================================= */
+
+section[data-testid="stSidebar"] {
+    background-color: #ffffff;
+    border-right: 1px solid var(--border);
+}
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+    color: var(--text);
+}
+
+/* =================================
+   KPI-KORT OG METRICS
+   ================================= */
+
+div[data-testid="stMetric"] {
+    background-color: var(--surface);
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    min-height: 120px;
+}
+
+div[data-testid="stMetricLabel"] {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+div[data-testid="stMetricValue"] {
+    color: var(--text);
+    font-size: 27px;
+    font-weight: 750;
+}
+
+
+/* =================================
+   KNAPPER
+   ================================= */
+
+.stButton > button,
+.stFormSubmitButton > button {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 9px;
+    padding: 9px 18px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+/* Sørg for at selve teksten også er hvid */
+.stButton > button *,
+.stFormSubmitButton > button * {
+    color: #ffffff !important;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    background-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+/* =================================
+   INPUTFELTER
+   ================================= */
+
+.stTextInput input,
+.stNumberInput input,
+.stDateInput input,
+.stSelectbox div[data-baseweb="select"] {
+    border-radius: 9px;
+    border-color: var(--border);
+}
+
+/* =================================
+   FORMULARER OG CONTAINERS
+   ================================= */
+
+div[data-testid="stForm"] {
+    background-color: var(--surface);
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+}
+
+/* =================================
+   PROGRESS BAR
+   ================================= */
+
+div[data-testid="stProgressBar"] {
+    border-radius: 20px;
+}
+
+div[data-testid="stProgressBar"] > div > div {
+    background-color: var(--primary);
+    border-radius: 20px;
+}
+
+/* =================================
+   TABELLER
+   ================================= */
+
+div[data-testid="stDataFrame"] {
+    background-color: var(--surface);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+/* =================================
+   GRAFER
+   ================================= */
+
+div[data-testid="stPlotlyChart"] {
+    background-color: var(--surface);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+}
+
+/* =================================
+   SEKTIONER OG LINJER
+   ================================= */
+
+hr {
+    border-color: var(--border);
+    margin-top: 28px;
+    margin-bottom: 28px;
+}
+
+/* Info-beskeder */
+div[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+   ================================= */
+
+@media (max-width: 768px) {
+    .main .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    div[data-testid="stMetric"] {
+        padding: 16px;
+    }
+
+    div[data-testid="stMetricValue"] {
+        font-size: 21px;
+    }
+}
+
+
+/* =================================
+   DYNAMISK DESIGN OG ANIMATIONER
+   ================================= */
+
+/* Blød indlæsning af hovedindhold */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main .block-container {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* KPI-kort med hover-effekt */
+div[data-testid="stMetric"] {
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(37, 99, 235, 0.10);
+    border-color: #bfdbfe;
+}
+
+/* Knapper med bevægelse */
+.stButton > button,
+.stFormSubmitButton > button {
+    transition: all 0.25s ease;
+    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.12);
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(37, 99, 235, 0.25);
+}
+
+/* Lille effekt når man trykker på knapper */
+.stButton > button:active,
+.stFormSubmitButton > button:active {
+    transform: scale(0.97);
+}
+
+/* Inputfelter med blå fokus-effekt */
+.stTextInput input:focus,
+.stNumberInput input:focus,
+.stDateInput input:focus {
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Grafer med diskret hover */
+div[data-testid="stPlotlyChart"] {
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+div[data-testid="stPlotlyChart"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(15, 23, 42, 0.07);
+}
+
+/* Sidebar-interaktion */
+section[data-testid="stSidebar"] {
+    transition: box-shadow 0.3s ease;
+}
+
+/* Gør animationerne mere behagelige */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =================================
+   PROFESSIONEL SIDEBAR NAVIGATION
+   ================================= */
+
+section[data-testid="stSidebar"] {
+    background-color: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    padding-top: 20px;
+}
+
+/* Sidebar-titel */
+section[data-testid="stSidebar"] h1 {
+    color: #172554;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* Sidebar-undertitel */
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* Navigationens valgmuligheder */
+section[data-testid="stSidebar"] div[role="radiogroup"] {
+    gap: 8px;
+}
+
+/* Hvert menupunkt */
+section[data-testid="stSidebar"] div[role="radiogroup"] label {
+    background-color: transparent;
+    border-radius: 10px;
+    padding: 12px 14px;
+    transition: all 0.2s ease;
+}
+
+/* Hover-effekt */
+section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+    background-color: #eff6ff;
+}
+
+/* Tekst i menuen */
+section[data-testid="stSidebar"] div[role="radiogroup"] label p {
+    color: #475569;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Skjul radioknappernes cirkler */
+section[data-testid="stSidebar"] div[role="radiogroup"] label > div:first-child {
+    display: none;
+}
+
+/* Fjern unødvendig afstand */
+section[data-testid="stSidebar"] div[role="radiogroup"] label {
+    margin-bottom: 4px;
+}
+
+
+/* =================================
+   TRANSAKTIONSHISTORIK
+   ================================= */
+
+/* Tabel */
+div[data-testid="stDataFrame"] {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+}
+
+/* Formular til redigering */
+div[data-testid="stForm"] {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+/* Sletteknap */
+.stButton > button[kind="secondary"] {
+    background-color: #fee2e2 !important;
+    color: #b91c1c !important;
+    border: 1px solid #fecaca !important;
+}
+
+.stButton > button[kind="secondary"]:hover {
+    background-color: #fecaca !important;
+    color: #991b1b !important;
+    box-shadow: 0 5px 12px rgba(220, 38, 38, 0.12);
+}
+
+.stButton > button[kind="secondary"] * {
+    color: #b91c1c !important;
+}
