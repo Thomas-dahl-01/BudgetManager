@@ -1,4 +1,5 @@
 from datetime import date
+from pathlib import Path
 
 import pandas as pd
 import plotly.express as px
@@ -25,8 +26,13 @@ st.set_page_config(page_title="Budget Manager", page_icon="💰", layout="wide")
 
 
 def load_css():
-    with open("style.css") as file:
-        st.markdown(f"<style>{file.read()}</style>", unsafe_allow_html=True)
+    css_path = Path(__file__).resolve().parent / "style.css"
+
+    with open(css_path, encoding="utf-8") as file:
+        st.markdown(
+            f"<style>{file.read()}</style>",
+            unsafe_allow_html=True,
+        )
 
 
 load_css()
@@ -43,6 +49,17 @@ def format_kr(amount):
 
 # Opret database
 create_database()
+
+
+def show_flash_message():
+    """Vis en gemt succesbesked én gang efter en Streamlit-rerun."""
+    if "flash_message" in st.session_state:
+        message = st.session_state.pop("flash_message")
+        st.success(message)
+
+
+show_flash_message()
+
 
 # Titel
 st.title("💰 Budget Manager")
@@ -288,7 +305,8 @@ elif menu == "Tilføj transaktion":
                     date.strftime("%Y-%m-%d"),
                 )
 
-                st.success("Transaktionen er gemt!")
+                st.session_state["flash_message"] = "Transaktionen er gemt!"
+                st.rerun()
             else:
                 st.error("Du skal indtaste en beskrivelse.")
 
@@ -341,27 +359,31 @@ elif menu == "Transaktionshistorik":
             return styles
 
         styled_df = df.style.apply(highlight_transaction, axis=1)
-
         st.dataframe(styled_df, use_container_width=True, hide_index=True)
 
         st.divider()
-
         st.subheader("Redigér eller slet transaktion")
 
         transaction_ids = [t[0] for t in transactions]
-
         selected_id = st.selectbox("Vælg transaktion", transaction_ids)
-
-        selected_transaction = next(t for t in transactions if t[0] == selected_id)
+        selected_transaction = next(
+            t for t in transactions if t[0] == selected_id
+        )
 
         with st.form("edit_transaction"):
-            description = st.text_input("Beskrivelse", value=selected_transaction[1])
-
-            amount = st.number_input(
-                "Beløb (kr.)", min_value=0.01, value=float(selected_transaction[2])
+            description = st.text_input(
+                "Beskrivelse", value=selected_transaction[1]
             )
 
-            category = st.text_input("Kategori", value=selected_transaction[3])
+            amount = st.number_input(
+                "Beløb (kr.)",
+                min_value=0.01,
+                value=float(selected_transaction[2]),
+            )
+
+            category = st.text_input(
+                "Kategori", value=selected_transaction[3]
+            )
 
             transaction_type = st.selectbox(
                 "Type",
@@ -369,7 +391,9 @@ elif menu == "Transaktionshistorik":
                 index=["Indtægt", "Udgift"].index(selected_transaction[4]),
             )
 
-            date = st.text_input("Dato (YYYY-MM-DD)", value=selected_transaction[5])
+            date = st.text_input(
+                "Dato (YYYY-MM-DD)", value=selected_transaction[5]
+            )
 
             update_button = st.form_submit_button("Gem ændringer")
 
@@ -398,16 +422,34 @@ elif menu == "Transaktionshistorik":
                         date,
                     )
 
-                    st.success("Transaktionen er opdateret!")
+                    st.session_state["flash_message"] = "Transaktionen er opdateret!"
                     st.rerun()
 
                 except ValueError:
                     st.error("Datoen skal have formatet YYYY-MM-DD.")
 
+        if "confirm_delete" not in st.session_state:
+            st.session_state.confirm_delete = False
+
         if st.button("Slet transaktion", type="secondary"):
-            delete_transaction(selected_id)
-            st.success("Transaktionen er slettet!")
-            st.rerun()
+            st.session_state.confirm_delete = True
+
+        if st.session_state.confirm_delete:
+            st.warning("Er du sikker på, at du vil slette denne transaktion?")
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+                if st.button("Ja, slet transaktionen", type="primary"):
+                    delete_transaction(selected_id)
+                    st.session_state.confirm_delete = False
+                    st.session_state["flash_message"] = "Transaktionen er slettet!"
+                    st.rerun()
+
+            with col2:
+                if st.button("Annuller"):
+                    st.session_state.confirm_delete = False
+                    st.rerun()
 
     else:
         st.info("Du har endnu ingen transaktioner.")
@@ -430,5 +472,5 @@ elif menu == "Budgetindstillinger":
 
         if submitted:
             update_monthly_budget(monthly_budget)
-            st.success("Dit budget er blevet gemt!")
+            st.session_state["flash_message"] = "Dit budget er blevet gemt!"
             st.rerun()
